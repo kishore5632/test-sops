@@ -1,0 +1,9 @@
+spec:
+  template:
+    spec:
+      containers:
+      - name: cmp-server-sops
+        ports:
+        - containerPort: 8082
+          name: metrics-sops
+          protocol: TCP

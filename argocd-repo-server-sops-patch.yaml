@@ -1,0 +1,13 @@
+spec:
+  template:
+    spec:
+      containers:
+      - name: cmp-server-sops
+        image: argoprojlabs/argocd-cmp-server-sops:v1.4.0
+        imagePullPolicy: IfNotPresent
+        env:
+          - name: SOPS_IMPORT_PGP
+            value: "true"
+        ports:
+          - containerPort: 8082
+            name: metrics

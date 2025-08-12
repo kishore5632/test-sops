@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sops-secret-demo
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/kishore5632/test-sops.git'
+    targetRevision: HEAD
+    path: '.'
+    plugin:
+      name: sops
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
